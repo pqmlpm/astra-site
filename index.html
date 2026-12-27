@@ -1101,35 +1101,35 @@ body.editing .reel .row{animation-play-state:paused}
        res:"Utilisé sur chaque appel d’offres ; c’est la brique la plus mûre de la chaîne."},
       {id:"outreach",t:"Moteur de prospection",d:"Des messages de prospection personnalisés, préparés automatiquement.",
        ctx:"La prospection prenait des heures de recherche et de rédaction pour chaque cible.",
-       built:"Un moteur qui recherche des informations sur chaque prospect et prépare des messages personnalisés, relus par l’équipe avant envoi."},
+       built:"Un moteur qui part d’une base existante ou de sources autorisées (Apollo, LinkedIn), enrichit chaque prospect par une recherche ciblée, puis prépare des séquences LinkedIn et e-mail personnalisées, dans le ton et selon l’offre de l’entreprise. Les listes d’exclusion s’appliquent avant tout envoi, les réponses sont suivies et classées, et le CRM se met à jour tout seul. L’équipe valide les messages avant le lancement et garde la main sur les conversations.",arch:"n8n, modèles de langage, Apollo, LinkedIn via Unipile, Apify, SerpAPI, Pinecone ; NocoDB, Airtable ou PostgreSQL comme base de suivi."},
       {id:"milo",t:"Milo, le compagnon de groupe Telegram",d:"Un agent qui vit dans la conversation, avec sa mémoire et sa personnalité.",
        ctx:"Dans un groupe Telegram, les sorties, les préférences et les questions circulent en continu, et obtenir de l’aide obligeait à quitter la conversation ou à réexpliquer le contexte ailleurs.",
        built:"Un agent qu’on invite dans le groupe et qu’on appelle par son nom. Il combine le contexte du groupe, une mémoire (lieux préférés, goûts, rendez-vous récurrents), la recherche d’informations, la compréhension d’images et une personnalité propre. La même base sert à construire des assistants d’équipe ou des agents pour communautés et clients, avec leurs règles d’intervention et les décisions qui restent humaines."},
       {id:"sourcing",t:"Sourcing de candidats",d:"Une recherche de profils qui tourne en continu.",
        ctx:"Le sourcing de candidats reposait sur des recherches manuelles répétées.",
-       built:"Une automatisation qui recherche, filtre et pré-qualifie des profils selon les critères du poste."}
+       built:"Le recruteur part d’une fiche de poste, dans une interface conversationnelle. L’outil en tire un plan de sourcing (critères, recherches booléennes optimisées pour les sources autorisées, filtres) que le recruteur valide avant toute recherche. Il relit ensuite la sélection de candidats, puis des e-mails personnalisés partent depuis l’ATS, BoondManager par exemple, où chaque action est tracée.",arch:"Interface conversationnelle, modèles de langage, intégration à l’ATS (BoondManager), base de suivi séparée pour l’analyse et l’audit."}
     ]},
     {name:"Automatisations", c:["#C9CBD1","#6D717C","rgba(80,84,94,.5)"], cases:[
       {id:"devis",t:"Devis automatisés pour traiteurs",d:"De la demande client au devis, sans ressaisie.",
        ctx:"Chaque demande de prestation demandait des échanges et un devis rédigé à la main.",
-       built:"Une plateforme de devis en ligne qui qualifie la demande et produit le devis automatiquement."},
+       built:"Une plateforme en ligne aux couleurs du traiteur, qui guide le client en six étapes : type d’événement (mariage, anniversaire, séminaire, cocktail…), date, lieu, nombre de convives, format de service et choix des menus. Des règles de prix fixes calculent le devis, puis la demande crée la fiche client, l’opportunité et le devis dans le CRM, et l’équipe commerciale est prévenue. Le traiteur garde la main sur son catalogue et ses règles de prix, indépendamment de l’interface.",arch:"Parcours client en six étapes, n8n, CRM Axonaut, connexions API."},
       {id:"crm",t:"Workflows CRM",d:"Un CRM qui se met à jour tout seul.",
        ctx:"Les informations commerciales étaient saisies plusieurs fois dans différents outils.",
-       built:"Des workflows qui relient le CRM aux autres outils et automatisent les étapes du suivi commercial."},
+       built:"Un CRM (Sellsy) restructuré autour du processus commercial d’un traiteur : clients, contacts et historique centralisés, chaque demande d’événement suivie comme une opportunité, étapes du pipeline définies, catalogue produits intégré pour construire les devis. Les relances et les notifications se déclenchent aux étapes clés, et les dossiers incomplets restent visibles pour être traités à la main.",arch:"Sellsy, scénarios Make.com, scripts et API pour structurer le catalogue et les menus."},
       {id:"bons",t:"Bons de production internes",d:"Des commandes transformées en bons de production.",
        ctx:"Les bons de production étaient recopiés à partir des commandes.",
-       built:"Une automatisation qui génère les bons de production internes directement à partir des commandes."},
+       built:"Dès qu’un devis est accepté, l’automatisation transforme les informations du devis et du CRM en bon de production interne : références du client et de l’événement, date, lieu, responsable, nombre de convives, menus et quantités, format de service, besoins de production, d’emballage, de livraison et de logistique. Les informations manquantes ou les demandes particulières partent vers la bonne personne avant la diffusion à la cuisine, à la production et à la logistique."},
       {id:"maps",t:"Leads Google Maps",d:"Des listes de prospects locaux, qualifiées automatiquement.",
        ctx:"Les listes de prospects locaux étaient construites à la main.",
-       built:"Un outil qui collecte et qualifie des entreprises depuis Google Maps selon des critères définis."}
+       built:"Un outil qui collecte une sélection d’informations publiques des fiches Google Maps (nom, téléphone, site, catégorie, localisation, réseaux sociaux), les structure, valide les champs, supprime les doublons et segmente les entreprises par zone, secteur ou mot-clé. Les fiches validées partent vers le CRM ou un tableur, et peuvent alimenter une séquence de prospection séparée."}
     ]},
     {name:"Documents & visuels", c:["#EDE6D6","#B3A88F","rgba(150,140,115,.5)"], cases:[
       {id:"cv",t:"Mise en forme de CV",d:"Des CV harmonisés au format de l’entreprise en un clic.",
        ctx:"Chaque CV reçu devait être reformaté à la main avant d’être envoyé à un client.",
-       built:"Un outil IA qui lit le CV et le restitue au format de l’entreprise."},
+       built:"Une application qui transforme les CV reçus en PDF ou en DOCX au format attendu par chaque client : extraction des informations (identité, formation, expériences, compétences, projets), OCR pour les documents scannés, règles de mise en forme selon le poste et plusieurs modèles par client. Les informations incertaines ou manquantes sont signalées au lieu d’être comblées, et le recruteur relit le document avant de le partager. Un CV peut aussi être comparé à une fiche de poste pour en mesurer la pertinence.",arch:"Python et Node.js, modèles de langage, OCR, console d’administration : utilisateurs, rôles, modèles et suivi des traitements."},
       {id:"visuels",t:"Visuels produits par IA",d:"Des photos produits sans studio.",
        ctx:"Chaque nouveau produit demandait une séance photo.",
-       built:"Une chaîne de production de visuels produits générés par IA, aux couleurs de la marque."},
+       built:"Un pipeline qui part des photos produit existantes et d’un brief visuel : scènes, saisons, directions de campagne. Les détails du produit qui doivent rester exacts sont fixés en amont, le décor peut varier. Chaque visuel passe par une relecture de fidélité au produit, de cohérence avec la marque et de droits d’usage, puis est livré aux formats du catalogue, du site e-commerce et des réseaux sociaux.",arch:"Replicate, Hugging Face, modèle entraîné sur mesure et modèles de génération d’images, avec relecture humaine des visuels finaux."},
       {id:"video",t:"Chaîne de production vidéo",d:"D’un sujet à un Short prêt à valider en moins de 40 minutes.",kpi:"28 à 39 min par vidéo",
        ctx:"Produire des vidéos courtes régulièrement, pour des créateurs, des marketeurs ou des équipes publicitaires, demandait des heures de recherche, d’écriture, de montage et de mise en ligne.",
        built:"Cinq workflows connectés, 238 nœuds d’automatisation, en cinq étapes : rechercher (sujet, sources, faits utiles), créer (script et narration synchronisée), diriger (choix des séquences, apparitions du présentateur et du produit), produire (montage vertical, sous-titres, contrôle du rendu), préparer (titre, description, tags, miniature). La vidéo est mise en ligne en privé, et une personne valide avant publication.",
@@ -1147,7 +1147,7 @@ var SVC={"sun": "Outils sur mesure","cockpit": "Outils sur mesure", "props": "Ou
     document.getElementById("dC").textContent=c.ctx;
     document.getElementById("dB").textContent=c.built;
     document.getElementById("dR").textContent=c.res||"Résultat à chiffrer avec le client avant mise en ligne.";
-    document.getElementById("dRb").className="r"+(c.res?"":" todo");
+    document.getElementById("dRb").className="r";document.getElementById("dRb").style.display=c.res?"":"none";
     document.getElementById("dA").textContent=c.arch||"";document.getElementById("dAb").style.display=c.arch?"":"none";
     document.getElementById("dPg").href="https://astra-agency.ai/catalogue/"+PAGES[id]+"/";
     var ib=document.getElementById("dIb"),im=document.getElementById("dImg");if(c.img){im.src=c.img;im.alt=c.imgAlt||"";ib.style.display="";}else{ib.style.display="none";}

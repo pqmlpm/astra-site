@@ -1101,35 +1101,35 @@ body.editing .reel .row{animation-play-state:paused}
        res:"Used on every tender; it is the most mature building block in the chain."},
       {id:"outreach",t:"Prospecting engine",d:"Personalised outreach messages, prepared automatically.",
        ctx:"Prospecting took hours of research and writing for each target.",
-       built:"An engine that researches each prospect and prepares personalised messages, reviewed by the team before sending."},
+       built:"An engine that starts from an existing database or from permitted sources (Apollo, LinkedIn), enriches each prospect with targeted research, then prepares personalised LinkedIn and email sequences in the company’s tone and around its offer. Suppression lists apply before anything is sent, replies are tracked and classified, and the CRM updates itself. The team approves the messages before launch and stays in charge of the conversations.",arch:"n8n, language models, Apollo, LinkedIn via Unipile, Apify, SerpAPI, Pinecone; NocoDB, Airtable or PostgreSQL as the tracking database."},
       {id:"milo",t:"Milo, the Telegram group companion",d:"An agent that lives in the conversation, with its own memory and personality.",
        ctx:"In a Telegram group, outings, preferences and questions flow constantly, and getting help meant leaving the conversation or explaining the context again somewhere else.",
        built:"An agent you invite into the group and call by name. It combines the group’s context, a memory (favourite places, tastes, recurring meetups), information search, image understanding and a personality of its own. The same foundation is used to build team assistants or agents for communities and customers, with their own rules of engagement and the decisions that stay human."},
       {id:"sourcing",t:"Candidate sourcing",d:"A candidate search that runs continuously.",
        ctx:"Candidate sourcing relied on repeated manual searches.",
-       built:"An automation that searches, filters and pre-qualifies profiles against the criteria for the role."}
+       built:"The recruiter starts from a job description, in a conversational interface. The tool turns it into a sourcing plan (criteria, Boolean searches optimised for the permitted sources, filters) that the recruiter approves before any search runs. The recruiter then reviews the candidate shortlist, and personalised emails go out from the ATS, BoondManager for example, where every action is logged.",arch:"Conversational interface, language models, ATS integration (BoondManager), a separate tracking database for analysis and audit."}
     ]},
     {name:"Automations", c:["#C9CBD1","#6D717C","rgba(80,84,94,.5)"], cases:[
       {id:"devis",t:"Automated quotes for caterers",d:"From customer request to quote, with no re-keying.",
        ctx:"Every service request involved back-and-forth exchanges and a quote written by hand.",
-       built:"An online quoting platform that qualifies the request and produces the quote automatically."},
+       built:"An online platform in the caterer’s branding that guides the customer through six steps: type of event (wedding, birthday, seminar, cocktail reception…), date, venue, guest count, service format and menu choices. Fixed pricing rules calculate the quote, then the request creates the customer record, the opportunity and the quote in the CRM, and the sales team is notified. The caterer keeps control of its catalogue and pricing rules, separately from the interface.",arch:"Six-step customer journey, n8n, Axonaut CRM, API connections."},
       {id:"crm",t:"CRM workflows",d:"A CRM that updates itself.",
        ctx:"Sales information was entered several times in different tools.",
-       built:"Workflows that connect the CRM to other tools and automate the steps of sales follow-up."},
+       built:"A CRM (Sellsy) rebuilt around a caterer’s sales process: customers, contacts and history in one place, every event request tracked as an opportunity, defined pipeline stages, and the product catalogue built in to put quotes together. Follow-ups and notifications trigger at key stages, and incomplete records stay visible so they can be handled by hand.",arch:"Sellsy, Make.com scenarios, scripts and APIs to structure the catalogue and menus."},
       {id:"bons",t:"Internal production orders",d:"Orders turned into production orders.",
        ctx:"Production orders were copied out by hand from customer orders.",
-       built:"An automation that generates internal production orders directly from customer orders."},
+       built:"As soon as a quote is accepted, the automation turns the quote and CRM information into an internal production order: customer and event references, date, venue, owner, guest count, menus and quantities, service format, and production, packaging, delivery and logistics requirements. Missing information or special requests go to the right person before the order is sent to the kitchen, production and logistics teams."},
       {id:"maps",t:"Google Maps leads",d:"Lists of local prospects, qualified automatically.",
        ctx:"Lists of local prospects were built by hand.",
-       built:"A tool that collects and qualifies businesses from Google Maps against defined criteria."}
+       built:"A tool that collects selected public information from Google Maps listings (name, phone, website, category, location, social links), structures it, validates the fields, removes duplicates and segments businesses by area, industry or keyword. Validated records go to the CRM or a spreadsheet, and can feed a separate outreach sequence."}
     ]},
     {name:"Documents & visuals", c:["#EDE6D6","#B3A88F","rgba(150,140,115,.5)"], cases:[
       {id:"cv",t:"CV formatting",d:"CVs standardised to the company format in one click.",
        ctx:"Every CV received had to be reformatted by hand before being sent to a client.",
-       built:"An AI tool that reads the CV and outputs it in the company’s format."},
+       built:"An application that turns CVs received as PDF or DOCX into the format each client expects: extraction of the key information (identity, education, experience, skills, projects), OCR for scanned documents, formatting rules by role and several templates per client. Uncertain or missing information is flagged rather than filled in, and the recruiter reviews the document before sharing it. A CV can also be compared with a job description to gauge its relevance.",arch:"Python and Node.js, language models, OCR, an admin console: users, roles, templates and processing status."},
       {id:"visuels",t:"AI product visuals",d:"Product photos without a studio.",
        ctx:"Every new product required a photo shoot.",
-       built:"A production pipeline for AI-generated product visuals in the brand’s colours."},
+       built:"A pipeline that starts from existing product photos and a visual brief: scenes, seasons, campaign directions. The product details that must stay exact are fixed upfront, while the setting can vary. Every visual is reviewed for product accuracy, brand consistency and usage rights, then delivered in the formats needed for the catalogue, the e-commerce site and social media.",arch:"Replicate, Hugging Face, a custom-trained model and image-generation models, with human review of the final visuals."},
       {id:"video",t:"Video production pipeline",d:"From a topic to a Short ready for review in under 40 minutes.",kpi:"28 to 39 min per video",
        ctx:"Producing short videos regularly, for creators, marketers or advertising teams, took hours of research, writing, editing and uploading.",
        built:"Five connected workflows, 238 automation nodes, in five stages: research (topic, sources, useful facts), create (script and synchronised narration), direct (choice of footage, presenter and product appearances), produce (vertical edit, subtitles, render check), prepare (title, description, tags, thumbnail). The video is uploaded as private, and a person approves it before publication.",
@@ -1147,7 +1147,7 @@ var SVC={"sun": "Custom tools","cockpit": "Custom tools", "props": "Custom tools
     document.getElementById("dC").textContent=c.ctx;
     document.getElementById("dB").textContent=c.built;
     document.getElementById("dR").textContent=c.res||"Result to be quantified with the client before publication.";
-    document.getElementById("dRb").className="r"+(c.res?"":" todo");
+    document.getElementById("dRb").className="r";document.getElementById("dRb").style.display=c.res?"":"none";
     document.getElementById("dA").textContent=c.arch||"";document.getElementById("dAb").style.display=c.arch?"":"none";
     document.getElementById("dPg").href="https://astra-agency.ai/en/catalogue/"+PAGES[id]+"/";
     var ib=document.getElementById("dIb"),im=document.getElementById("dImg");if(c.img){im.src=c.img;im.alt=c.imgAlt||"";ib.style.display="";}else{ib.style.display="none";}
